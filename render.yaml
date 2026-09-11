@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: smart-parking-reservation
+    runtime: docker
+    plan: free
+    region: oregon
+    envVars:
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "3306"
+      - key: DB_NAME
+        value: smart_parking
+      - key: DB_USER
+        sync: false
+      - key: DB_PASS
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: MAIL_PASS
+        sync: false

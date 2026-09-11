@@ -1,0 +1,8 @@
+.git
+.gitignore
+.dockerignore
+.agents/
+skills-lock.json
+*.bat
+database/
+README.md
