@@ -17,6 +17,10 @@ public class DBConnection {
     private static String dbName = System.getenv("DB_NAME") != null ? System.getenv("DB_NAME") : DEFAULT_DB;
     private static String user = System.getenv("DB_USER") != null ? System.getenv("DB_USER") : DEFAULT_USER;
     private static String pass = System.getenv("DB_PASS") != null ? System.getenv("DB_PASS") : DEFAULT_PASS;
+    private static String dbUrl = System.getenv("DB_URL");
+    private static String ssl = System.getenv("DB_SSL") != null 
+            ? System.getenv("DB_SSL") 
+            : ("localhost".equalsIgnoreCase(host) ? "false" : "true");
 
     static {
         try {
@@ -31,8 +35,12 @@ public class DBConnection {
     }
 
     public static Connection getConnection() throws SQLException {
+        if (dbUrl != null && !dbUrl.trim().isEmpty()) {
+            String cleanUrl = dbUrl.startsWith("jdbc:") ? dbUrl : "jdbc:" + dbUrl;
+            return DriverManager.getConnection(cleanUrl);
+        }
         String url = "jdbc:mysql://" + host + ":" + port + "/" + dbName +
-                "?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=UTF-8";
+                "?useSSL=" + ssl + "&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=UTF-8";
         return DriverManager.getConnection(url, user, pass);
     }
 
