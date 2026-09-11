@@ -1,0 +1,28 @@
+# Compiled Java class files
+*.class
+webapp/WEB-INF/classes/
+
+# Package and Log files
+*.war
+*.ear
+*.log
+
+# Eclipse / IDE metadata
+.metadata/
+.project
+.classpath
+.settings/
+.idea/
+*.iml
+.vscode/
+
+# OS generated files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# Agent skills cache
+.agents/
+skills-lock.json

@@ -1,0 +1,556 @@
+/* ==========================================================
+   SMART PARKING RESERVATION SYSTEM - DESIGN SYSTEM
+   Modern Dark-Tech / Smart City Theme
+   ========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+    --bg-main: #060B14;
+    --bg-surface: #0B132B;
+    --bg-surface-elevated: #111D3D;
+    --bg-surface-card: rgba(15, 23, 42, 0.72);
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-accent: rgba(0, 245, 212, 0.3);
+    
+    --primary: #00B4D8;
+    --primary-glow: rgba(0, 180, 216, 0.35);
+    --cyan-accent: #00F5D4;
+    --cyan-glow: rgba(0, 245, 212, 0.4);
+    
+    --status-available: #10B981;
+    --status-available-glow: rgba(16, 185, 129, 0.3);
+    --status-reserved: #F59E0B;
+    --status-reserved-glow: rgba(245, 158, 11, 0.3);
+    --status-occupied: #3B82F6;
+    --status-occupied-glow: rgba(59, 130, 246, 0.3);
+    --status-maintenance: #EF4444;
+    --status-maintenance-glow: rgba(239, 68, 68, 0.3);
+    
+    --text-primary: #F8FAFC;
+    --text-secondary: #94A3B8;
+    --text-muted: #64748B;
+    
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-heading: 'Space Grotesk', sans-serif;
+    
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --radius-xl: 28px;
+    --radius-pill: 9999px;
+    
+    --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Global Reset & Base */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+    font-weight: 700;
+}
+
+a {
+    color: var(--cyan-accent);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+a:hover {
+    color: #48CAE4;
+}
+
+/* Background Atmospheric Glow */
+.bg-glow-grid {
+    position: relative;
+    background-color: var(--bg-main);
+    background-image: 
+        radial-gradient(circle at 15% 20%, rgba(0, 180, 216, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 85% 60%, rgba(0, 245, 212, 0.08) 0%, transparent 45%),
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+}
+
+/* Navbar */
+.smart-navbar {
+    background: rgba(6, 11, 20, 0.85);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 0.85rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    transition: var(--transition);
+}
+
+.navbar-brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-primary) !important;
+}
+
+.brand-icon-box {
+    width: 42px;
+    height: 42px;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, #00B4D8, #00F5D4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #060B14;
+    font-size: 1.25rem;
+    box-shadow: 0 0 20px var(--cyan-glow);
+}
+
+.nav-link {
+    color: var(--text-secondary) !important;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 0.5rem 1rem !important;
+    border-radius: var(--radius-pill);
+    transition: var(--transition);
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--text-primary) !important;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+/* Buttons */
+.btn-smart-primary {
+    background: linear-gradient(135deg, #00B4D8, #00F5D4);
+    color: #060B14 !important;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 0.65rem 1.4rem;
+    border-radius: var(--radius-pill);
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 4px 16px var(--cyan-glow);
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.btn-smart-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 245, 212, 0.5);
+    color: #060B14 !important;
+}
+
+.btn-smart-outline {
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-subtle);
+    font-weight: 600;
+    padding: 0.65rem 1.4rem;
+    border-radius: var(--radius-pill);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: var(--transition);
+}
+
+.btn-smart-outline:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--cyan-accent);
+    color: var(--cyan-accent) !important;
+    transform: translateY(-2px);
+}
+
+.btn-pill-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(6, 11, 20, 0.25);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+}
+
+/* Double-Bezel Glass Cards */
+.double-bezel-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-xl);
+    padding: 8px;
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
+    transition: var(--transition);
+}
+
+.double-bezel-card:hover {
+    border-color: rgba(0, 245, 212, 0.25);
+    box-shadow: 0 25px 50px -12px rgba(0, 245, 212, 0.15);
+}
+
+.double-bezel-inner {
+    background: var(--bg-surface);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: calc(var(--radius-xl) - 8px);
+    padding: 1.75rem;
+}
+
+.glass-card {
+    background: var(--bg-surface-card);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    transition: var(--transition);
+}
+
+.glass-card:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Status Badges */
+.badge-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.badge-available {
+    background: rgba(16, 185, 129, 0.12);
+    color: #10B981;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+.badge-available .status-dot {
+    background: #10B981;
+    box-shadow: 0 0 8px #10B981;
+    animation: pulseGlow 2s infinite;
+}
+
+.badge-reserved {
+    background: rgba(245, 158, 11, 0.12);
+    color: #F59E0B;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+.badge-reserved .status-dot {
+    background: #F59E0B;
+    box-shadow: 0 0 8px #F59E0B;
+}
+
+.badge-occupied {
+    background: rgba(59, 130, 246, 0.12);
+    color: #60A5FA;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+}
+.badge-occupied .status-dot {
+    background: #60A5FA;
+    box-shadow: 0 0 8px #60A5FA;
+}
+
+.badge-maintenance {
+    background: rgba(239, 68, 68, 0.12);
+    color: #F87171;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+.badge-maintenance .status-dot {
+    background: #F87171;
+    box-shadow: 0 0 8px #F87171;
+}
+
+@keyframes pulseGlow {
+    0% { transform: scale(0.95); opacity: 0.8; }
+    50% { transform: scale(1.15); opacity: 1; }
+    100% { transform: scale(0.95); opacity: 0.8; }
+}
+
+/* Parking Bay Card Visuals */
+.slot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem;
+}
+
+.slot-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.slot-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+}
+
+.slot-card.status-Available::before { background: var(--status-available); box-shadow: 0 0 10px var(--status-available); }
+.slot-card.status-Reserved::before { background: var(--status-reserved); }
+.slot-card.status-Occupied::before { background: var(--status-occupied); }
+.slot-card.status-Maintenance::before { background: var(--status-maintenance); }
+
+.slot-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+.slot-number-badge {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+/* Form Controls */
+.form-label {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.4rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.form-control, .form-select {
+    background: rgba(15, 23, 42, 0.85) !important;
+    border: 1px solid var(--border-subtle) !important;
+    color: var(--text-primary) !important;
+    border-radius: var(--radius-md) !important;
+    padding: 0.75rem 1rem !important;
+    font-size: 0.95rem !important;
+    transition: var(--transition) !important;
+}
+
+.form-control:focus, .form-select:focus {
+    background: rgba(15, 23, 42, 1) !important;
+    border-color: var(--cyan-accent) !important;
+    box-shadow: 0 0 0 3px rgba(0, 245, 212, 0.2) !important;
+    color: #FFF !important;
+}
+
+.form-control::placeholder {
+    color: var(--text-muted);
+}
+
+/* Alerts */
+.smart-alert {
+    border-radius: var(--radius-md);
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.smart-alert-danger {
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: #FCA5A5;
+}
+
+.smart-alert-success {
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    color: #6EE7B7;
+}
+
+.smart-alert-warning {
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    color: #FCD34D;
+}
+
+/* Footer */
+.smart-footer {
+    background: #04070D;
+    border-top: 1px solid var(--border-subtle);
+    padding: 3.5rem 0 2rem 0;
+    margin-top: auto;
+}
+
+.footer-link {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    display: block;
+    margin-bottom: 0.5rem;
+    transition: var(--transition);
+}
+
+.footer-link:hover {
+    color: var(--cyan-accent);
+    transform: translateX(3px);
+}
+
+/* Hero Section */
+.hero-section {
+    padding: 5rem 0 4rem 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.95rem;
+    border-radius: var(--radius-pill);
+    background: rgba(0, 245, 212, 0.08);
+    border: 1px solid rgba(0, 245, 212, 0.25);
+    color: var(--cyan-accent);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+}
+
+.hero-title {
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    line-height: 1.15;
+    margin-bottom: 1.25rem;
+}
+
+.hero-gradient-text {
+    background: linear-gradient(135deg, #FFFFFF 30%, #00F5D4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+    max-width: 580px;
+    margin-bottom: 2rem;
+}
+
+/* Interactive Map visualizer */
+.floor-tab-btn {
+    padding: 0.5rem 1.25rem;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.floor-tab-btn.active, .floor-tab-btn:hover {
+    background: var(--cyan-accent);
+    color: #060B14;
+    border-color: var(--cyan-accent);
+}
+
+/* Tables */
+.table-smart {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 0.5rem;
+}
+
+.table-smart th {
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.75rem 1rem;
+    border: none;
+}
+
+.table-smart td {
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    padding: 1rem;
+    vertical-align: middle;
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.table-smart tr td:first-child {
+    border-top-left-radius: var(--radius-md);
+    border-bottom-left-radius: var(--radius-md);
+    border-left: 1px solid var(--border-subtle);
+}
+
+.table-smart tr td:last-child {
+    border-top-right-radius: var(--radius-md);
+    border-bottom-right-radius: var(--radius-md);
+    border-right: 1px solid var(--border-subtle);
+}
+
+.table-smart tr:hover td {
+    background: rgba(17, 29, 61, 0.9);
+}
+
+/* Printable Confirmation Receipt */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    .print-receipt, .print-receipt * {
+        visibility: visible;
+    }
+    .print-receipt {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        color: #000 !important;
+        background: #FFF !important;
+        padding: 20px;
+    }
+    .no-print {
+        display: none !important;
+    }
+}
